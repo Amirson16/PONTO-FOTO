@@ -1,25 +1,35 @@
 {
   "expo": {
-    "name": "ponto-foto",
+    "name": "Ponto Foto",
     "slug": "ponto-foto",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.amirson.pontofoto",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "pt-BR"
+      }
     },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O Ponto Foto precisa da câmera para registrar a foto da sua entrada e saída do trabalho.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "O Ponto Foto acessa sua galeria para organizar as fotos de entrada e saída.",
+          "savePhotosPermission": "O Ponto Foto salva as fotos de entrada e saída no álbum \"Ponto Fotos\" da sua galeria."
+        }
+      ],
+      "expo-sharing"
+    ]
   }
 }
